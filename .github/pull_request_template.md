@@ -26,4 +26,5 @@ one paragraph explaining what changed and why
 
 ## Verification
 
-- [ ] Describe how the change was verified; add gate commands once a technical direction exists.
+- [ ] `npm run verify` passes (`lint`, `format:check`, `build`, `test`).
+- [ ] Describe any additional verification, such as starting the CLI entry point.
