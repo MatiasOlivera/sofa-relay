@@ -26,5 +26,5 @@ one paragraph explaining what changed and why
 
 ## Verification
 
-- [ ] `npm run verify` passes (`lint`, `format:check`, `build`, `test`).
+- [ ] `pnpm run verify` passes (`lint`, `format:check`, `build`, `test`).
 - [ ] Describe any additional verification, such as starting the CLI entry point.
