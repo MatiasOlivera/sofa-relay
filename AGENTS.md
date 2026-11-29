@@ -18,7 +18,6 @@ Follow the shared [workflow](https://github.com/MatiasOlivera/standards/blob/dev
 
 - Run focused checks on changed files while implementing.
 - Run the full gate before the first local review, and again before the pull request only when review feedback changed code.
-- No verification gate exists yet (the repository is documentation-only and no technical direction is chosen); that is the recorded deviation until #2 lands.
 
 ## Docs
 
