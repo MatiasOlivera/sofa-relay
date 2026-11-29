@@ -1,0 +1,3 @@
+{
+  "ignorePatterns": ["README.md", "SCOPE.md", "docs/decisions/0001-technical-direction.md"]
+}
