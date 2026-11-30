@@ -94,7 +94,9 @@ test("navigates to the upstream origin and forwards the request through the page
 
   const response = await session.forward(request, new AbortController().signal);
 
-  expect(stub.goto).toHaveBeenCalledWith("https://sofa.example", { waitUntil: "networkidle" });
+  expect(stub.goto).toHaveBeenCalledWith("https://sofa.example/mcp", {
+    waitUntil: "domcontentloaded",
+  });
   expect(stub.evaluate.mock.calls[0][1]).toMatchObject({
     url: "https://sofa.example/mcp",
     method: "POST",
