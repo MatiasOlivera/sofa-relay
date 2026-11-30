@@ -54,7 +54,7 @@ export async function createBrowserSession(
   const browser = injectedPage ? undefined : await chromium.launch({ headless: !config.headed });
   const page = injectedPage ?? (await browser?.newPage());
   if (!page) throw new Error("browser session unavailable");
-  await page.goto(new URL(config.upstream).origin, { waitUntil: "networkidle" });
+  await page.goto(config.upstream, { waitUntil: "domcontentloaded" });
 
   const pending = new Map<string, Pending>();
 
