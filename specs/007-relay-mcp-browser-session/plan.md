@@ -21,7 +21,7 @@ None persisted. Per request only: a buffered body, a request id mapped to the ac
 
 - Loopback endpoint: `GET|POST|DELETE /mcp` at `http://127.0.0.1:3847/mcp` by default; any other path returns 404. Other methods are forwarded so SOFA decides their validity.
 - Request: method, body bytes, and headers forwarded as received except `host`, `connection`, `content-length`, and `transfer-encoding`. No credential is generated, rewritten, or retained.
-- Response: upstream status, body bytes, and application headers forwarded back. Hop-by-hop headers are dropped; how the browser rewrites `content-encoding` and `content-length` on decoded bodies is settled by the spike below before implementation.
+- Response: upstream status, body bytes, and application headers forwarded back. Hop-by-hop headers, `content-encoding`, and `content-length` are dropped because the browser decodes bodies but still reports the original encoding; `set-cookie` stays in the browser jar and is not replayed. Settled by the spike and owner decision on 2026-11-29.
 - Errors: startup without a valid upstream, or a browser session that cannot clear the challenge, exits non-zero with a generic message. A failed forwarded request returns a generic 502 without echoing the request.
 - Upstream: a single URL supplied at startup; the browser page must share its origin. No default URL is baked in.
 
@@ -34,7 +34,7 @@ None persisted. Per request only: a buffered body, a request id mapped to the ac
 ## Risks
 
 - Headless Chromium may not clear the challenge on the affected network. Mitigation: headed fallback and real-network verification in #8.
-- A browser `fetch` decodes compressed bodies but reports the upstream `content-encoding` header. Mitigation: spike against a local fake upstream; if the client cannot replay those bytes faithfully, drop the rewritten headers and take the change back to the owner before implementation.
+- A browser `fetch` decodes compressed bodies but reports the upstream `content-encoding` header, and hides `set-cookie` from page scripts. Resolved by the owner decision above: drop rewritten transport headers and keep the browser's cookie jar as the session holder. The client still sees SOFA's MCP message and application headers unchanged.
 - An upstream endpoint on a different origin than the challenged page would hit CORS. Mitigation: confirm the origin when the real URL is supplied; escalate rather than adding per-client work.
 - Long-lived SSE GET streams and concurrent requests can leak state if callbacks are not correlated and aborted. Mitigation: request ids, awaited chunk callbacks for backpressure, and abort propagation on client close.
 - Credentials could leak through error paths. Mitigation: sentinel-value tests asserting absence from logs, files, and error bodies.

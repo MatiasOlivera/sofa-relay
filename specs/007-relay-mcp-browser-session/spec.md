@@ -30,7 +30,8 @@ Scenario: One relay serves several clients
 Scenario: The response is returned unchanged
   Given a client sends an MCP request with a distinctive body and header values
   When SOFA answers with a given status, headers, and body
-  Then the client receives that status, those headers, and that body byte for byte
+  Then the client receives that status, those application headers, and that body byte for byte
+  And headers the browser necessarily rewrites are not replayed
   And streaming responses remain streaming for the client
 
 Scenario: Credentials are forwarded and not retained
@@ -61,7 +62,7 @@ The following choices were settled with the owner on 2026-11-29:
 - Loopback: bind `127.0.0.1:3847` by default, overridable with `--port` / env var.
 - Browser: headless Chromium clears the CDN challenge automatically; a headed mode is available as a fallback. No human browser step per request.
 - Headers: forward the client's request headers as received, except headers the browser must compute (`host`, `connection`, `content-length`). Credentials are never originated, stored, or logged.
-- Endpoint: a single `/mcp` path on loopback; SOFA's status, headers, and body are returned as received, including streamed SSE responses.
+- Endpoint: a single `/mcp` path on loopback; SOFA's status, application headers, and body are returned as received, including streamed SSE responses. Transport headers the browser rewrites (`content-encoding`, `content-length`, and hop-by-hop headers) are dropped, and `set-cookie` stays in the browser session. Owner decision 2026-11-29 after a browser spike confirmed the behaviour.
 
 ## Constraints
 
